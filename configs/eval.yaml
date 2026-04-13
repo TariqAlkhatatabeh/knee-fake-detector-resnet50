@@ -1,0 +1,38 @@
+threshold:
+  lock_specificity_target: 0.95
+  lock_source: "local_exploratory_val_real"
+
+metrics:
+  bootstrap_replicates: 2000
+  ci_alpha: 0.95
+  ece_bins: 10
+
+subgroups:
+  - "kl_grade"
+  - "knee_side"
+  - "acquisition_year"
+  - "sex"
+
+run_selection:
+  default_local_run: "latest"
+  local_prefix: "models_local"
+
+sampling:
+  mixed_balance_seed: 20260407
+  mixed_balance_mode: "oai_real_count_no_replacement"
+
+sets:
+  heldout_local_real_only: true
+  heldout_local_mixed: true
+  external_oai_real_only: true
+  external_pitt_fake_only: true
+  external_prezja_fake_only: true
+  external_oai_real_vs_pitt_fake_balanced: true
+  external_oai_real_vs_prezja_fake_balanced: true
+  include_single_benchmark: false
+
+ci_policy:
+  bootstrap_2000_primary_only: true
+  primary_sets:
+    - "heldout_local_real_only"
+    - "heldout_local_mixed"

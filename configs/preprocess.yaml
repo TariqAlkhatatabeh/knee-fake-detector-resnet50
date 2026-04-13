@@ -1,0 +1,27 @@
+primary:
+  mode: "primary"
+  grayscale: true
+  border_mask: true
+  percentile_clip_low: 0.5
+  percentile_clip_high: 99.5
+  normalize_to_0_1: true
+  replicate_channels: 3
+  resize_h: 299
+  resize_w: 299
+  interpolation: "bilinear"
+  antialias: true
+
+sensitivity:
+  mode: "clahe"
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: 8
+  percentile_clip_low: 0.5
+  percentile_clip_high: 99.5
+  normalize_to_0_1: true
+  replicate_channels: 3
+  resize_h: 299
+  resize_w: 299
+
+qc:
+  panels_per_dataset: 20
+  random_seed: 20260330

@@ -1,0 +1,164 @@
+seeds: [42]
+model:
+  name: "resnet50"
+  pretrained: true
+  in_chans: 3
+  num_classes: 1
+
+development_data:
+  mode: "local_exploratory"
+  lock_local_only: true
+  real_source: "oai_public"
+  fake_source: "local_fake"
+  fallback_fake_source: "local_fake"
+  require_split_aware_oai_fake: false
+  ensure_oai_fake_pools: false
+  force_rebuild_oai_fake: false
+  local_exploratory:
+    real_source: "local_real"
+    fake_source: "local_fake"
+    train_group: "Local-Gen"
+    val_fraction_within_train_group: 0.10
+    split_seed: 20260330
+    fake_parent_col: "parent_source_id"
+    val_fake_mode: "holdout"
+    val_fake_target_n: 285
+    benchmark_fake_holdout_n: 700
+    benchmark_fake_holdout_seed: 20260406
+
+oai_fake_generation:
+  enabled: false
+  max_attempts_per_source: 1
+  generator_family: "stylegan3-t-conditional-oai-train"
+  export_resolution: 256
+  dataset_tag: "oai_train"
+  dry_run_first: true
+  dry_run_only: false
+  cfg: "stylegan3-t"
+  cond: 1
+  aug: "ada"
+  mirror: 0
+  seed: 13
+  snap: 10
+  metrics: "none"
+  gpus: 1
+  batch: 16
+  batch_gpu: 8
+  gamma: 8.0
+  kimg: 100
+  workers: 1
+  seed_start: 0
+  trunc: 1.0
+  use_class_label: true
+  verifier_enabled: false
+  postprocess_enabled: false
+
+train:
+  optimizer: "adamw"
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  batch_size: 32
+  max_epochs: 50
+  early_stopping_patience: 10
+  scheduler: "cosine"
+  mixed_precision: true
+  loss: "bce_with_logits"
+  balanced_sampling: true
+  num_workers: 0
+
+detector_preprocess:
+  mode: "roi_only"
+  roi_only:
+    output_col: "processed_roi_path"
+    border_trim_frac: 0.08
+    threshold_percentile: 60
+    threshold_offset: 0.00
+    min_component_area_frac: 0.01
+    bbox_margin_frac: 0.10
+    fallback_center_crop_frac: 0.78
+    smooth_kernel: 5
+  roi_freq_harmonized:
+    output_col: "processed_roi_freq_path"
+    roi_input_col: "processed_roi_path"
+    gaussian_sigma: 0.8
+    gaussian_kernel: 5
+    downsample_ratio: 0.75
+    downsample_interp: "area"
+    upsample_interp: "linear"
+    jpeg_quality: 85
+    force_rebuild: false
+    roi_only:
+      border_trim_frac: 0.08
+      threshold_percentile: 60
+      threshold_offset: 0.00
+      min_component_area_frac: 0.01
+      bbox_margin_frac: 0.10
+      fallback_center_crop_frac: 0.78
+      smooth_kernel: 5
+
+shortcut_fail_gate_auc: 0.75
+
+active_schedule: "short_50e_10p"
+schedules:
+  short_50e_10p:
+    max_epochs: 50
+    early_stopping_patience: 10
+  long_100e_15p:
+    max_epochs: 100
+    early_stopping_patience: 15
+
+augment:
+  rotation_deg: 5
+  translate_pct: 0.02
+  scale_min: 0.95
+  scale_max: 1.05
+  brightness_contrast_pct: 0.10
+  gaussian_noise_prob: 0.10
+  horizontal_flip: false
+  vertical_flip: false
+  cutmix: false
+  mixup: false
+  phase_scramble:
+    enabled: true
+    p: 0.5
+    low_freq_keep_radius: 0.12
+  cutout_crop:
+    enabled: true
+    crop_prob: 0.50
+    crop_scale: [0.90, 1.00]
+    crop_ratio: [0.97, 1.03]
+    cutout_prob: 0.50
+    cutout_main_frac_min: 0.08
+    cutout_main_frac_max: 0.18
+    cutout_second_prob: 0.20
+    cutout_second_frac_min: 0.04
+    cutout_second_frac_max: 0.08
+    cutout_fill_mode: "mean"
+  degradation_oneof:
+    enabled: true
+    p: 0.40
+    blur_sigma_min: 0.2
+    blur_sigma_max: 1.0
+    jpeg_q_min: 50
+    jpeg_q_max: 100
+    downsample_min: 0.65
+    downsample_max: 0.95
+    noise_std_min: 0.003
+    noise_std_max: 0.01
+  frequency_hybrid:
+    enabled: false
+    warmup_no_aug_epochs: 5
+    ramp_end_epoch: 15
+    p_none_target: 0.40
+    p_phase_target: 0.30
+    p_mask_target: 0.30
+    low_freq_keep_radius: 0.12
+    mask_suppress_frac_min: 0.10
+    mask_suppress_frac_max: 0.20
+  pseudo_fake:
+    enabled: true
+    replace_prob_on_fake: 0.25
+    patch_area_min: 0.08
+    patch_area_max: 0.20
+    alpha_min: 0.60
+    alpha_max: 0.90

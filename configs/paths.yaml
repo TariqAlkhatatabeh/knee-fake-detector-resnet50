@@ -1,0 +1,13 @@
+pitt_fake_root: "F:/DeepFake/Pitt Fake"
+oai_root: "E:/KL Project/Datasets/KneeXray/kneeKL299"
+oai_exclude_dirs:
+  - "auto_test"
+local_real_root: "E:/KL Project/Datasets/7kKneeXray已分组"
+local_fake_root: "F:/DeepFake/knee_fake_detector_resnet50/data/raw/local_fake"
+prezja_fake_root: "F:/DeepFake/320K DeepFake KOA Images"
+stylegan3_repo_path: "F:/DeepFake/_external/stylegan3"
+stylegan3_python_path: "E:/KL Project/new_venv/Scripts/python.exe"
+resnet50_weights_path: "E:/KL Project/Weights/resnet50.a1_in1k.safetensors"
+detector_python_path: "E:/KL Project/new_venv/Scripts/python.exe"
+outputs_root: "F:/DeepFake/knee_fake_detector_resnet50/outputs"
+reviewer_results_root: "F:/DeepFake/knee_fake_detector_resnet50/reports/review_app/admin/returned_results"

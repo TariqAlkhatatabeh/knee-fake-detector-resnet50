@@ -1,0 +1,51 @@
+from __future__ import annotations
+
+MANIFEST_COLUMNS = [
+    "image_id",
+    "file_path",
+    "source_dataset",
+    "label_real_fake",
+    "patient_id",
+    "visit_id_or_timepoint",
+    "knee_side",
+    "view_type",
+    "kl_grade",
+    "acquisition_date",
+    "local_split_group",
+    "public_split_group",
+    "generator_family",
+    "parent_source_id",
+    "image_height",
+    "image_width",
+    "qc_status",
+    "notes",
+    "generation_run_id",
+    "network_pkl",
+    "accepted_attempt",
+]
+
+
+def empty_record() -> dict[str, object]:
+    return {
+        "image_id": "",
+        "file_path": "",
+        "source_dataset": "",
+        "label_real_fake": "",
+        "patient_id": "",
+        "visit_id_or_timepoint": "",
+        "knee_side": "",
+        "view_type": "",
+        "kl_grade": "",
+        "acquisition_date": "",
+        "local_split_group": "",
+        "public_split_group": "",
+        "generator_family": "",
+        "parent_source_id": "",
+        "image_height": -1,
+        "image_width": -1,
+        "qc_status": "raw_unchecked",
+        "notes": "",
+        "generation_run_id": "",
+        "network_pkl": "",
+        "accepted_attempt": "",
+    }

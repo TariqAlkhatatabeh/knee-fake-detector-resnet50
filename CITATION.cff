@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Cross-Source Generalization of Deepfake Detection in Knee Radiographs"
+message: "If you use this code or released artifacts, please cite this software and the associated manuscript."
+type: software
+version: "1.0.0"
+date-released: "2026-04-13"
+authors:
+  - family-names: "DeepFake Study Team"
+    given-names: "Consortium"
+repository-code: "https://github.com/REPLACE_WITH_ORG/REPLACE_WITH_REPO"
+url: "https://github.com/REPLACE_WITH_ORG/REPLACE_WITH_REPO"
+license: "MIT"
+keywords:
+  - knee radiograph
+  - deepfake detection
+  - resnet50
+  - stylegan3
+  - external validation
+references:
+  - type: dataset
+    title: "Local-Fake Knee Radiograph Dataset and Detector Artifacts for Cross-Source Deepfake Detection (v1)"
+    doi: "10.17632/REPLACE_WITH_MENDELEY_DOI"
